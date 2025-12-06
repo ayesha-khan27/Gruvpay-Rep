@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GruvePay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+
+        .sidebar {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .main-content {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .transaction-list {
+            list-style: none;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">GruvePay</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="dashboard.html" style="text-decoration: underline;">Dashboard</a></li>
+                    <li><a href="contact.html" class="btn btn-primary" style="padding: 6px 16px; font-size: 0.9rem;">Log
+                            Out</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section style="padding: var(--spacing-md) 0;">
+        <div class="container dashboard-grid">
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div style="text-align: center; margin-bottom: var(--spacing-md);">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--primary-color); border-radius: 50%; margin: 0 auto var(--spacing-sm); display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                        👩‍🎓</div>
+                    <h4>Hey, Alex!</h4>
+                    <p style="font-size: 0.9rem; color: #666;">Student Plan</p>
+                </div>
+                <ul style="list-style: none; line-height: 2;">
+                    <li><strong>🏠 Overview</strong></li>
+                    <li>💳 Transactions</li>
+                    <li>🎯 Goals</li>
+                    <li>⚙️ Settings</li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+
+                <!-- Top Stats -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-sm);">
+                    <div class="stat-card">
+                        <h5 style="color: #888;">Daily Limit</h5>
+                        <h2 style="margin-bottom: 5px;">$45.00</h2>
+                        <div style="height: 6px; background: #eee; border-radius: 99px;">
+                            <div
+                                style="width: 60%; background: var(--accent-color); height: 100%; border-radius: 99px;">
+                            </div>
+                        </div>
+                        <small>$27.00 spent</small>
+                    </div>
+                    <div class="stat-card">
+                        <h5 style="color: #888;">Monthly Balance</h5>
+                        <h2>$1,240.50</h2>
+                        <small style="color: green;">+ Safe zone</small>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="stat-card">
+                    <h3>Recent Transactions</h3>
+                    <ul class="transaction-list">
+                        <li class="transaction-item">
+                            <div>
+                                <strong>Whole Foods Market</strong><br>
+                                <small style="color: #888;">Groceries</small>
+                            </div>
+                            <span>-$64.20</span>
+                        </li>
+                        <li class="transaction-item">
+                            <div>
+                                <strong>Campus Coffee</strong><br>
+                                <small style="color: #888;">Coffee (Essential)</small>
+                            </div>
+                            <span>-$5.50</span>
+                        </li>
+                        <li class="transaction-item">
+                            <div>
+                                <strong>Spotify Premium</strong><br>
+                                <small style="color: #888;">Subscription</small>
+                            </div>
+                            <span>-$11.99</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Calendar Mockup -->
+                <div class="stat-card">
+                    <h3>Spending Calendar</h3>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; margin-top: 10px;">
+                        <div style="font-weight: bold;">S</div>
+                        <div style="font-weight: bold;">M</div>
+                        <div style="font-weight: bold;">T</div>
+                        <div style="font-weight: bold;">W</div>
+                        <div style="font-weight: bold;">T</div>
+                        <div style="font-weight: bold;">F</div>
+                        <div style="font-weight: bold;">S</div>
+
+                        <!-- Days -->
+                        <div style="color: #ccc;">29</div>
+                        <div style="color: #ccc;">30</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div style="background: var(--primary-color); border-radius: 50%;">4</div>
+                        <div>5</div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

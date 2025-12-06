@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - GruvePay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">GruvePay</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 1rem;">Join</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="padding: var(--spacing-md) 0; text-align: center;">
+        <div class="container">
+            <h1>Groovy Features</h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Everything you need to survive the semester
+                without going broke.</p>
+        </div>
+    </section>
+
+    <section class="features-grid" style="padding: var(--spacing-md) 0;">
+        <div class="container">
+            <div class="grid"
+                style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+
+                <!-- Feature 1 -->
+                <div
+                    style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: start;">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">📉</div>
+                    <h3>Daily Spending Limit</h3>
+                    <p>Set a cap so you don't accidentally spend your rent money on boba.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: start;">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">💬</div>
+                    <h3>Sarcastic Warnings</h3>
+                    <p>Friendly bullying from an AI when you try to buy something unnecessary.</p>
+                    <div class="sarcastic-msg"
+                        style="margin-top: var(--spacing-sm); background: #eee; padding: 10px; border-radius: 8px; font-size: 0.9rem; font-style: italic;">
+                        "Simulating: 'Do you really need that 5th hoodie?'"
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: start;">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">📊</div>
+                    <h3>Student Insights</h3>
+                    <p>See exactly where your money goes. Spoiler: It's mostly food.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div
+                    style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: start;">
+                    <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">💸</div>
+                    <h3>Smooth Payments</h3>
+                    <p>Track payments easily. We keep it simple because life is hard enough.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div style="text-align: center;">
+                <a href="contact.html" class="btn btn-primary">Start Tracking Now</a>
+            </div>
+            <div class="footer-content" style="margin-top: var(--spacing-lg);">
+                <div>
+                    <a href="index.html" class="logo"
+                        style="color: var(--accent-color); display: block; margin-bottom: var(--spacing-sm);">GruvePay</a>
+                    <p>Made for students who love vibes and financial sanity.</p>
+                </div>
+                <!-- Links duplicated for simplicity, normally would use component or include -->
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: var(--spacing-md); text-align: center; font-size: 0.9rem; opacity: 0.8;">
+                &copy; 2025 GruvePay. All rights reserved. Stay groovy.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

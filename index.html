@@ -1,140 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body{
-            background-color: #F5E9DF;
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-        .parent{
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            padding: 100px 80px;
-            gap: 40px;
-        }
-         #Spend{
-            color: #7A2E2E;
-            font-weight: bold;
-            font-size: 70px;
-            margin: 0;
-        }
-        #Then{
-            color: #926e60;
-            font-weight: bold;
-            font-size: 50px;
-            margin: 10px 0;
-        }
-        #your{
-            color: #926e60;
-            font-size: 20px;
-            margin-top: 20px;
-            line-height: 1.4;
-        }
-        .coinstu{
-            position: relative;
-            width: 100%;
-            max-width: 450px;
-        }
-        .coinstu img{
-             width: 100%;
-            border-radius: 20%;
-        }
-        @media(max-width: 900px){
-            .parent{
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 50px 30px;
-            }
-            #Spend{
-                font-size: 50px;
-            }
-            #Then{
-                font-size: 35px;
-            }
-        }
-        .thought-bubble{
-            position: absolute;
-            top: -30px;
-            right: 0;               
-            background: #FFD7E1;
-            color: #7A2E2E;
-            padding: 12px 18px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .get-started{
-            position: absolute;
-            background-color: #FFD7E1;
-            color: #7A2E2E;
-            padding: 28px 35px 28px 35px;
-            border-radius: 20%;
-            border: none;
-            font-weight: bold;
-            font-size: 19px;
-        }
-        .get-started:hover{
-            cursor: pointer;
-            transform: scale(1.1);
-            background-color: #ec9cb0;
-            color: #521f1f;
-        }
-        .spend-bar{
-            width: 300px;
-            height: 22px;
-            background: #EAD9CF;              
-            border-radius: 12px;
-            overflow: hidden;
-            position: relative;
-            margin: 0 auto;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GruvePay - Spend Smart. Stay Groovy.</title>
 
-        .spend-fill{
-            height: 100%;
-            background: #7A2E2E;              
-            color: white;
-            font-size: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            padding-left: 10px;
-            border-radius: 12px;
-            transition: width 0.4s ease;    
-        }
-        .parent-2{
-            text-align: center;
-        }
-    </style>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-visual {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 40px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .spending-summary,
+    .transactions {
+      flex: 1;
+    }
+
+    .spending-summary h3,
+    .transactions h4 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #7A2E2E;
+    }
+
+    .amount {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #7A2E2E;
+      margin: 0 0 10px;
+    }
+
+    .amount span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8b6c65;
+    }
+
+    .limit-bar {
+      width: 100%;
+      height: 10px;
+      background: #F5E9DF;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .limit-fill {
+      height: 100%;
+      width: 70%;
+      background: #F9B9C7;
+    }
+
+
+    .warning-text {
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+      color: #a05555;
+      font-style: italic;
+    }
+
+
+    .transactions ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .transactions li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid #F5E9DF;
+    }
+
+    .transactions li:last-child {
+      border-bottom: none;
+    }
+
+    .transactions li span:last-child {
+      font-weight: 600;
+      color: #7A2E2E;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero-visual {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
-<body>
-    <div class="parent">
-            <div class="line">
-            <h1 id="Spend">Spend Smart.</h1>
-            <h1 id="Then">Then Gruve All The Way~</h1>
-            <h3 id="your">Your money, your groove — the cozy student payment tracker.</h3>
-            <button class="get-started">Get Started</button>
-        </div>
-        <div class="coinstu">
-                <img src="https://www.shutterstock.com/image-vector/illustration-person-using-smartphone-coins-600nw-2625757467.jpg" alt="student">
-                <div class="thought-bubble">Daily Limit? Yeah... We Should Talk.</div>
-        </div>
-    </div>
-    <div class="parent-2">
-        <h1>Today's Spendings</h1>
-        <h1>420Rs.</h1>
-        <div class="spend-bar">
-            <div class="spend-fill" style="width: 85%;">₹450 / ₹500 spent</div>
-    </div>
 
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">GruvePay</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 1rem;">Join</a>
+      </nav>
     </div>
-    <div class="cards">
-        <h1>Your Cozy </h1>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="padding: var(--spacing-lg) 0; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 4rem; line-height: 1.1; margin-bottom: var(--spacing-sm);">Spend Smart.<br>Stay Groovy.</h1>
+      <p
+        style="font-size: 1.5rem; margin-bottom: var(--spacing-md); max-width: 600px; margin-left: auto; margin-right: auto;">
+        A cozy, groovy payment tracker made just for students.</p>
+      <a href="contact.html" class="btn btn-primary">Start Tracking</a>
+
+      <!-- Visual Element Placeholder -->
+      <div
+        style="margin-top: var(--spacing-lg); height: 300px; background-color: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+        <p style="color: var(--accent-color); opacity: 0.5;">
+        <div class="hero-visual hero-visual-2">
+          <div class="spending-summary">
+            <h3>Today’s Spending</h3>
+            <p class="amount">
+              ₹420 <span>/ ₹600 limit</span>
+            </p>
+
+            <div class="limit-bar">
+              <div class="limit-fill"></div>
+            </div>
+
+            <p class="warning-text">
+              “Not judging… but maybe stop spending?”
+            </p>
+          </div>
+
+          <div class="transactions">
+            <h4>Recent Transactions</h4>
+            <ul>
+              <li><span>☕ Coffee run</span><span>₹120</span></li>
+              <li><span>🍟 Fast food</span><span>₹340</span></li>
+              <li><span>🎧 Music sub</span><span>₹199</span></li>
+            </ul>
+          </div>
+        </div>
+        </p>
+      </div>
     </div>
+  </section>
+
+  <!-- Today's Spending Preview -->
+  <section class="preview-section" style="padding: var(--spacing-lg) 0;">
+    <div class="container">
+      <div
+        style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); max-width: 600px; margin: 0 auto; text-align: center;">
+        <h3 style="margin-bottom: var(--spacing-xs);">Daily Budget</h3>
+        <div
+          style="background: #eee; height: 12px; border-radius: 99px; overflow: hidden; margin: var(--spacing-sm) 0;">
+          <div style="width: 75%; background: var(--accent-color); height: 100%;"></div>
+        </div>
+        <div
+          style="background: var(--primary-color); color: var(--accent-color); padding: 10px; border-radius: 12px; display: inline-block; font-weight: 700;">
+          "Careful bestie… your card is tired."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why GruvePay? -->
+  <section class="features-preview" style="padding: var(--spacing-lg) 0;">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom: var(--spacing-md);">Why GruvePay?</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md);">
+
+        <!-- Feature 1 -->
+        <div
+          style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🧘</div>
+          <h4>No Stress</h4>
+          <p>Simple tracking that doesn't make you want to cry.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div
+          style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">💅</div>
+          <h4>Sallie Mae Who?</h4>
+          <p>Okay we can't fix that, but we can help you buy coffee.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div
+          style="background: var(--white); padding: var(--spacing-md); border-radius: var(--radius-md); text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🎨</div>
+          <h4>Vibes Only</h4>
+          <p>A finance app that actually looks cute on your phone.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Cozy Photo Section -->
+  <section class="vibes-section" style="padding: var(--spacing-lg) 0; background-color: #E8D5C8;">
+    <div class="container" style="display: flex; align-items: center; gap: var(--spacing-md); flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 300px;">
+        <h2 style="font-size: 3rem;">College life is chaotic. Tracking money shouldn't be.</h2>
+        <a href="about.html" class="btn btn-secondary" style="margin-top: var(--spacing-sm);">Read our Story</a>
+      </div>
+      <div
+        style="flex: 1; min-width: 300px; height: 400px; background-color: #ccc; border-radius: var(--radius-md); background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+        <!-- Placeholder for Unsplash Image: Students studying -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <a href="index.html" class="logo"
+            style="color: var(--accent-color); display: block; margin-bottom: var(--spacing-sm);">GruvePay</a>
+          <p>Made for students who love vibes and financial sanity.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: var(--spacing-md); text-align: center; font-size: 0.9rem; opacity: 0.8;">
+        &copy; 2025 GruvePay. All rights reserved. Stay groovy.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
